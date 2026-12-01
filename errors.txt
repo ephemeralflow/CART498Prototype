@@ -1,0 +1,10 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/generalScreens.rpy", line 520: frame expects a non-empty block.
+    frame:
+          ^
+
+Ren'Py Version: Ren'Py 8.3.7.25031702
+Tue Oct 27 00:55:05 2026

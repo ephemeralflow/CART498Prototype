@@ -1,28 +1,46 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "renpy/common/00start.rpy", line 291, in script
-    python:
-ScriptError: could not find label 'start'.
+  File "game/script.rpy", line 683, in script call
+    call possibleLoop
+  File "game/script.rpy", line 667, in script
+    call screen main_television
+  File "renpy/common/000statements.rpy", line 671, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+Exception: Screen quick_menu is not known.
+
 
 -- Full Traceback ------------------------------------------------------------
 
 Full traceback:
-  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\bootstrap.py", line 359, in bootstrap
-    renpy.main.main()
-  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\main.py", line 652, in main
-    run(restart)
-  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\main.py", line 148, in run
-    renpy.execution.run_context(True)
-  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\execution.py", line 958, in run_context
-    context.run()
-  File "renpy/common/00start.rpy", line 291, in script
-    python:
-  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\script.py", line 1103, in lookup
-    raise ScriptError("could not find label '%s'." % str(original))
-ScriptError: could not find label 'start'.
+  File "game/script.rpy", line 683, in script call
+    call possibleLoop
+  File "game/script.rpy", line 667, in script
+    call screen main_television
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\ast.py", line 1987, in execute
+    self.call("execute")
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\ast.py", line 1966, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\statements.py", line 374, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 671, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\exports\statementexports.py", line 345, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\display\core.py", line 2429, in interact_core
+    renpy.display.screen.show_overlay_screens(suppress_overlay)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\display\screen.py", line 1624, in show_overlay_screens
+    show_screen(i)
+  File "C:\CRIME\gamesss\renpy-8.3.7-sdk\renpy\display\screen.py", line 1328, in show_screen
+    raise Exception("Screen %s is not known.\n" % (name[0],))
+Exception: Screen quick_menu is not known.
+
 
 Windows-10-10.0.26200 AMD64
 Ren'Py 8.3.7.25031702
- 
-Sun Oct 25 23:23:05 2026
+CART 498 Prototype Project 1.0
+Tue Oct 27 01:02:33 2026
